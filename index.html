@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exoplanet Hunters | NASA Space Apps 2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0A192F;
+            --text-primary: #E0E0E0;
+            --text-secondary: #a8b2d1;
+            --accent-orange: #FF8C00;
+            --accent-yellow: #FFD700;
+            --slide-width: 1280px;
+            --slide-height: 720px;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            background-color: #000;
+            color: var(--text-primary);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #presentation-container {
+            width: 100vw;
+            height: calc(100vw * 9 / 16);
+            max-height: 100vh;
+            max-width: calc(100vh * 16 / 9);
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            box-sizing: border-box;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+            transform: scale(0.95);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            z-index: 1;
+        }
+        
+        /* Slide Layouts */
+        .slide .content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            gap: 2rem;
+        }
+        .slide .text-content {
+            flex: 1;
+            text-align: left;
+        }
+        .slide .visual-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .slide .visual-content img {
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin: 0;
+            background: linear-gradient(45deg, var(--accent-orange), var(--accent-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(255, 165, 0, 0.3);
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            border-bottom: 3px solid var(--accent-orange);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 2rem;
+            color: var(--accent-yellow);
+            margin-bottom: 1rem;
+        }
+
+        p, li {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        li {
+            padding-left: 2em;
+            text-indent: -1.5em;
+            margin-bottom: 0.75rem;
+        }
+
+        li::before {
+            content: '✦';
+            color: var(--accent-orange);
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        strong {
+            color: var(--accent-yellow);
+            font-weight: 700;
+        }
+        
+        .highlight {
+            font-size: 6rem;
+            font-weight: 900;
+            color: var(--accent-yellow);
+        }
+
+        /* Special Elements */
+        #three-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .title-slide-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .title-slide-content .subtitle {
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            margin-top: 1rem;
+        }
+        .team-logo {
+            max-width: 300px;
+            margin-bottom: 2rem;
+        }
+        .icon {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 1rem;
+        }
+
+        .full-width-image .visual-content {
+            flex-basis: 100%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="presentation-container">
+        <!-- Slide 1: Title -->
+        <section class="slide active">
+            <canvas id="three-canvas"></canvas>
+            <div class="title-slide-content">
+                <h1 style="font-size: 6rem;">Exoplanet Hunters</h1>
+                <p class="subtitle">加速 NASA 的尋星之旅 | NASA Space Apps Challenge 2025</p>
+            </div>
+        </section>
+
+        <!-- Slide 2: Team & Mission -->
+        <section class="slide">
+            <div class="content">
+                <div class="text-content">
+                    <h2>我們的團隊與使命</h2>
+                    <p>我們是 <strong>Exoplanet Hunters</strong>，一群熱情的開發者、數據科學家與太空愛好者。我們的使命是利用 AI 的力量，徹底改變我們發現遙遠世界的方式。</p>
+                </div>
+                <div class="visual-content">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" alt="團隊合作" class="team-logo" style="max-width:450px; border-radius: 20px; object-fit: cover; aspect-ratio: 1/1;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: The Challenge -->
+        <section class="slide">
+            <div class="content">
+                <div class="visual-content">
+                     <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="stroke: var(--accent-yellow); width: 150px; height: 150px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.82m5.84-2.56a12.022 12.022 0 01-12.022 0m12.022 0L21 4.97M3 4.97l5.41 5.41M15.59 14.37l-5.41-5.41" />
+                    </svg>
+                </div>
+                <div class="text-content">
+                    <h2>挑戰：一個遙遠的世界</h2>
+                    <h3>NASA Space Apps Challenge</h3>
+                    <p>我們的專案響應了 NASA 的「A World Away」挑戰，目標是開發一個 AI/ML 模型，自動分析龐大的太空觀測數據，以識別新的系外行星。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: The Problem -->
+        <section class="slide">
+             <div class="content">
+                <div class="text-content">
+                    <h2>問題：數據洪流中的發現瓶頸</h2>
+                    <h3>Manual Data Bottleneck Hinders Discovery</h3>
+                    <p>手動篩選 Kepler 和 TESS 任務成千上萬的光變曲線，過程<strong>緩慢、耗費人力</strong>，並且容易因人類疲勞而產生<strong>錯誤</strong>。這嚴重阻礙了新世界的發現速度。</p>
+                </div>
+                <div class="visual-content">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="stroke: var(--accent-orange); width: 150px; height: 150px;">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Our Solution -->
+        <section class="slide">
+            <div class="content">
+                <div class="visual-content">
+                    <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?q=80&w=1931&auto=format&fit=crop" alt="顯示程式碼的電腦" style="max-height: 400px; border-radius: 15px;">
+                </div>
+                <div class="text-content">
+                    <h2>我們的解決方案</h2>
+                    <h3>一個 80% 準確率、大眾化的 AI 工具</h3>
+                    <p>我們開發了一個基於 <strong>XGBoost</strong> 的優化機器學習模型，並將其部署在一個<strong>簡單的網頁介面</strong>後端。讓任何人都能成為系外行星獵人。</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Slide 6: The Data -->
+        <section class="slide">
+            <div class="content">
+                <div class="text-content">
+                    <h2>數據：驅動我們發現的燃料</h2>
+                    <p>我們使用了來自 NASA 系外行星檔案庫的數據進行訓練，其中包含了：</p>
+                    <ul>
+                        <li><strong>8,297</strong> 筆 Kepler 感興趣天體 (KOI) 的原始光變曲線數據。</li>
+                        <li>涵蓋了已確認行星、候選行星及偽陽性信號。</li>
+                    </ul>
+                </div>
+                <div class="visual-content">
+                     <img src="https://images.unsplash.com/photo-1614726353902-79c8f934b6e8?q=80&w=1974&auto=format&fit=crop" alt="星空數據" style="object-fit: cover; width: 100%; height: 100%;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Innovation -->
+        <section class="slide">
+            <h2>創新：784 維特徵的秘密武器</h2>
+            <div class="content">
+                <div class="text-content" style="flex: 2;">
+                    <h3>Innovation-784 Feature Signals</h3>
+                    <p>我們的創意核心在於利用 <strong>TSFRESH</strong> 進行深度特徵提取，從原始光變曲線中萃取出 <strong>784 個獨特的時間序列特徵</strong>，捕捉手動方法常忽略的複雜訊號。</p>
+                    <ul>
+                        <li><strong>統計屬性</strong> (均值、方差、偏度)</li>
+                        <li><strong>頻域訊號</strong> (傅立葉係數、熵)</li>
+                        <li><strong>能量度量</strong> (絕對能量、數值總和)</li>
+                    </ul>
+                </div>
+                 <div class="visual-content" style="flex: 1;">
+                     <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="stroke: var(--accent-yellow); width: 200px; height: 200px;">
+                       <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 100 15 7.5 7.5 0 000-15zM21 21l-5.197-5.197" />
+                       <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H13.501M13.5 9H13.501M13.5 12H13.501" />
+                     </svg>
+                 </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Workflow -->
+        <section class="slide full-width-image">
+             <h2>我們的工作流程</h2>
+             <div class="visual-content">
+                 <img src="https://raw.githubusercontent.com/exoplanet-spaceapps/slides/refs/heads/main/assests/workflow.png" alt="工作流程圖" style="background-color: white; padding: 1rem;">
+             </div>
+        </section>
+
+        <!-- Slide 9: Model Performance -->
+        <section class="slide">
+            <div class="content">
+                <div class="text-content">
+                    <h2>模型的表現：量化可靠性</h2>
+                    <p>選擇 <strong>LC-XGBoost</strong> 作為最佳模型，並透過 GridSearch 進行超參數調校，我們取得了優異的成果。</p>
+                    <p>其中，我們最重視的指標是...</p>
+                </div>
+                <div class="visual-content" style="flex-direction: column;">
+                    <span class="highlight">82%</span>
+                    <h3>召回率 (Recall)</h3>
+                    <p style="text-align:center;">這代表我們成功找出了 82% 的真實行星，最大化了發現的機會。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: The Proof -->
+        <section class="slide full-width-image">
+            <h2>成果證明：混淆矩陣</h2>
+            <div class="visual-content">
+                <img src="https://raw.githubusercontent.com/exoplanet-spaceapps/slides/refs/heads/main/assests/ChatGPT%20Image%202025%E5%B9%B49%E6%9C%8830%E6%97%A5%20%E4%B8%8A%E5%8D%8804_54_11.png" alt="混淆矩陣" style="max-height: 550px;">
+            </div>
+        </section>
+        
+        <!-- Slide 11: Scientific Rationale -->
+        <section class="slide">
+            <h2>高召回率的科學意義</h2>
+            <div class="content">
+                 <div class="text-content">
+                    <p>在天文學的篩選工具中，寧可錯殺一百（偽陽性），也不可放過一個（偽陰性）。</p>
+                    <p>我們的高召回率確保了偽陰性(False Negatives)被降至最低。在測試中，我們僅僅錯過了 <strong>33 顆行星</strong>，卻成功辨識了 <strong>154 顆</strong>。這對於一個不應忽略任何潛在發現的工具至關重要。</p>
+                 </div>
+                 <div class="visual-content">
+                     <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="stroke: var(--accent-orange); width: 150px; height: 150px;">
+                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                     </svg>
+                 </div>
+            </div>
+        </section>
+        
+        <!-- Slide 12: Web Interface -->
+        <section class="slide">
+             <h2>科學大眾化：我們的網頁介面</h2>
+             <div class="content">
+                <div class="text-content">
+                    <h3>Bring Your Own Data</h3>
+                    <p>我們將複雜的模型封裝在一個極簡的介面後端：</p>
+                    <ul>
+                        <li>使用者可上傳自己的 <strong>.csv 或 .dat</strong> 光變曲線檔案。</li>
+                        <li>系統會立即回傳行星的<strong>分類結果</strong>與<strong>信心分數</strong>。</li>
+                    </ul>
+                    <p>這讓專業研究人員與業餘天文學家都能輕鬆使用我們的技術。</p>
+                </div>
+                <div class="visual-content" style="border: 2px solid var(--text-secondary); border-radius: 15px; padding: 1rem; background-color: #1a2a44;">
+                    <!-- UI Mockup -->
+                    <div style="text-align: center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="var(--accent-yellow)" style="width: 80px; height: 80px; margin-bottom: 1rem;">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                        </svg>
+                        <h3 style="margin:0;">上傳您的光變曲線檔案</h3>
+                        <p>.csv or .dat</p>
+                        <button style="font-family: 'Nunito'; font-size: 1.2rem; background-color: var(--accent-orange); color: white; border: none; padding: 1rem 2rem; border-radius: 10px; cursor: pointer;">選擇檔案</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Slide 13: Immediate Impact -->
+        <section class="slide">
+             <h2>直接影響：為研究人員加速</h2>
+             <div class="content">
+                 <div class="visual-content">
+                     <img src="https://images.unsplash.com/photo-1632791295315-351584b42323?q=80&w=1974&auto=format&fit=crop" alt="火箭升空" style="object-fit: cover; width: 100%; height: 100%;">
+                 </div>
+                 <div class="text-content">
+                    <p>我們的工具為研究人員提供了一個快速、經統計驗證的方法來篩選行星候選者，能<strong>大幅減少手動分析時間</strong>，讓他們能更專注於最有潛力的目標上。</p>
+                 </div>
+            </div>
+        </section>
+        
+        <!-- Slide 14: Educational Impact -->
+        <section class="slide">
+            <h2>教育影響：啟發下一代</h2>
+             <div class="content">
+                 <div class="text-content">
+                    <p>這個易於使用的介面，打破了科學的壁壘，能激勵<strong>公民科學家和學生</strong>直接與真實的 NASA 數據互動，點燃他們對宇宙探索的熱情。</p>
+                 </div>
+                 <div class="visual-content">
+                     <img src="https://images.unsplash.com/photo-1538947151057-dfe933d688d1?q=80&w=2070&auto=format&fit=crop" alt="仰望星空" style="object-fit: cover; width: 100%; height: 100%;">
+                 </div>
+            </div>
+        </section>
+
+        <!-- Slide 15: Future Vision -->
+        <section class="slide">
+            <h2>未來展望：擴展性與新任務</h2>
+            <div class="content">
+                <div class="visual-content">
+                    <img src="https://images.unsplash.com/photo-1614332287897-cdc485fa562d?q=80&w=2070&auto=format&fit=crop" alt="軌道上的衛星" style="object-fit: cover; width: 100%; height: 100%;">
+                </div>
+                <div class="text-content">
+                     <p>我們的模型和特徵工程方法具有高度的可移植性。</p>
+                     <p>未來能直接應用於新的時間序列數據集，確保與 <strong>TESS</strong> 和 <strong>PLATO</strong> 等未來任務數據的無縫接軌，持續為天文學界做出貢獻。</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Slide 16: Tech Stack -->
+        <section class="slide">
+            <h2>技術棧</h2>
+            <p>我們站在巨人的肩膀上，使用了這些強大的開源技術：</p>
+            <div style="display: flex; justify-content: space-around; align-items: center; width: 100%; margin-top: 2rem; filter: grayscale(50%) brightness(1.5);">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Python" style="height: 100px;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" alt="Scikit-learn" style="height: 120px;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/XGBoost_logo.svg" alt="XGBoost" style="height: 80px;">
+                <img src="https://tsfresh.readthedocs.io/en/latest/_images/tsfresh_logo.png" alt="tsfresh" style="height: 70px; background: white; padding: 10px; border-radius: 10px;">
+            </div>
+        </section>
+
+        <!-- Slide 17: Thank You -->
+        <section class="slide">
+            <div class="title-slide-content">
+                <img src="https://i.imgur.com/8Qp254J.jpeg" alt="團隊徽章" class="team-logo" style="max-width:250px;">
+                <h1>感謝聆聽</h1>
+                <p class="subtitle">Exoplanet Hunters | Questions & Answers</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // --- Presentation Navigation ---
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            } else if (e.key === 'ArrowLeft') {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(currentSlide);
+            }
+        });
+
+        // --- Three.js Animation for Title Slide ---
+        let scene, camera, renderer, planet, stars;
+
+        function initThree() {
+            const canvas = document.getElementById('three-canvas');
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+            renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+
+            // Planet
+            const textureLoader = new THREE.TextureLoader();
+            // Using a simple texture to represent the orange planet
+            const planetTexture = textureLoader.load('https://media.istockphoto.com/id/1293382349/vector/mars-planet-icon-in-flat-style-on-white-background-vector.jpg?s=612x612&w=0&k=20&c=KxH1FbciStw1qK2jJd02OBDk2YwY3cmClA2Uv0CsHfY=');
+            const geometry = new THREE.SphereGeometry(2.5, 32, 32);
+            const material = new THREE.MeshStandardMaterial({ map: planetTexture });
+            planet = new THREE.Mesh(geometry, material);
+            
+            // Initial Position off-screen top-left
+            planet.position.x = -window.innerWidth / 100;
+            planet.position.y = window.innerHeight / 100;
+            planet.position.z = -10;
+            
+            scene.add(planet);
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+            const pointLight = new THREE.PointLight(0xffffff, 1);
+            pointLight.position.set(5, 5, 5);
+            scene.add(pointLight);
+
+            // Stars
+            const starGeometry = new THREE.BufferGeometry();
+            const starMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.05 });
+            const starVertices = [];
+            for (let i = 0; i < 10000; i++) {
+                const x = (Math.random() - 0.5) * 2000;
+                const y = (Math.random() - 0.5) * 2000;
+                const z = (Math.random() - 0.5) * 2000;
+                starVertices.push(x, y, z);
+            }
+            starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starVertices, 3));
+            stars = new THREE.Points(starGeometry, starMaterial);
+            scene.add(stars);
+
+            camera.position.z = 5;
+            
+            animate();
+            animateIn();
+        }
+
+        let targetPosition = { x: 0, y: 0, z: 0 };
+        
+        // Simple animation function
+        function animateIn() {
+             // A simple lerp animation to move the planet
+             const animatePlanet = () => {
+                 planet.position.x += (targetPosition.x - planet.position.x) * 0.03;
+                 planet.position.y += (targetPosition.y - planet.position.y) * 0.03;
+                 planet.position.z += (targetPosition.z - planet.position.z) * 0.03;
+
+                 const distance = planet.position.distanceTo(new THREE.Vector3(targetPosition.x, targetPosition.y, targetPosition.z));
+                 if(distance > 0.01) {
+                    requestAnimationFrame(animatePlanet);
+                 }
+             }
+             animatePlanet();
+        }
+
+
+        function animate() {
+            requestAnimationFrame(animate);
+            if (planet) {
+                planet.rotation.y += 0.002;
+            }
+            if(stars) {
+                stars.rotation.y += 0.0001;
+            }
+            renderer.render(scene, camera);
+        }
+
+        window.onload = initThree;
+        window.onresize = () => {
+            const canvas = document.getElementById('three-canvas');
+            camera.aspect = canvas.clientWidth / canvas.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        }
+
+    </script>
+</body>
+</html>
+
